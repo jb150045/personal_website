@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>個人網站 — 關於我 / Security</title>
+  <style>
+    :root{--accent:#1a73e8;--maxw:1000px}
+    *{box-sizing:border-box}
+    body{font-family:"Noto Sans TC", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Microsoft JhengHei", sans-serif; margin:0; background:#f5f7fb; color:#222}
+    .container{max-width:var(--maxw); margin:32px auto; padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{margin:.2rem 0}
+    nav{font-size:0.95rem}
+    nav a{color:var(--accent); text-decoration:none; margin:0 8px}
+    nav a:hover{text-decoration:underline}
+    main{margin-top:18px}
+    .card{background:#fff;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(20,30,60,0.06)}
+    ul{padding:0;margin:0;list-style:none}
+    li{margin:8px 0}
+    a.pdf{color:var(--accent); text-decoration:none}
+    footer{font-size:0.85rem;color:#666;text-align:center;margin-top:18px}
+    .badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#eef5ff;color:var(--accent);font-weight:600;margin-left:8px}
+    .section-title{display:flex;align-items:center;justify-content:space-between}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>周定毅</h1>
+        <div style="color:#666;font-size:0.95rem">個人網站</div>
+      </div>
+      <nav>
+        <a href="#home">首頁</a> |
+        <a href="#about">關於我</a> |
+        <a href="#security">Security</a> |
+        <a href="#ai">深度學習</a> |
+        <a href="#contact">聯絡我</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="card">
+        <h2>首頁</h2>
+        <p>歡迎來到我的個人網站。你可以從上方選單快速跳轉至每個區塊。</p>
+      </section>
+
+        <section id="about" class="card">
+          <div class="section-title">
+            <h2>關於我</h2>
+          </div>
+          <p>你好！我是周定毅，畢業於宜蘭大學資訊工程學系。</p>
+          <p>我對資訊安全和機器學習感興趣。</p>
+
+          <h3>技能</h3>
+          <ul>
+            <li>語言：Python、C++</li>
+            <li>工具：Git</li>
+            <li>興趣：閱讀、Arduino</li>
+          </ul>
+        </section>
+
+        <section id="security" class="card">
+        <h2>Security — CTF 與滲透測試報告</h2>
+        <h3>CTF</h3>
+        <ul>
+          <li><a class="pdf" href="security/CTF1.pdf" target="_blank" rel="noopener">Empire:Breakout（CTF1）</a></li>
+          <li><a class="pdf" href="security/CTF2.pdf" target="_blank" rel="noopener">Empire:LupinOne（CTF2）</a></li>
+        </ul>
+
+        <h3>滲透測試報告</h3>
+        <ul>
+          <li><a class="pdf" href="security/metasploitable2.pdf" target="_blank" rel="noopener">滲透測試報告（Metasploitable2）</a></li>
+        </ul>
+      </section>
+
+      <section id="ai" class="card">
+        <h2>深度學習</h2>
+        <p>這一部分為先前在課堂上所進行的與深度學習相關的報告</p>
+        <h3>Santa/Not_Santa</h3>
+        <ul>
+          <li><a class="pdf" href="AI/deep_learning.pdf" target="_blank" rel="noopener">Santa/Not_Santa</a></li>
+        </ul>
+
+        <h3>Clustering</h3>
+        <ul>
+          <li><a class="pdf" href="AI/clustering.pdf" target="_blank" rel="noopener">Image Clustering</a></li>
+        </ul>
+
+        <h3>Sketch Recognition</h3>
+        <ul>
+          <li><a class="pdf" href="AI/Sketch_Recognition.pdf" target="_blank" rel="noopener">Sketch Recognition</a></li>
+        </ul>
+      </section>
+
+
+      <section id="contact" class="card">
+        <h2>聯絡我</h2>
+        <p>歡迎透過以下方式聯絡：</p>
+        <ul>
+          <li>Email: <a href="mailto:jb150045@gmail.com">jb150045@gmail.com</a></li>
+          <li>GitHub: <a href="https://github.com/jb150045" target="_blank" rel="noopener">github.com/jb150045</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        <div>周定毅 </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // 加入平滑捲動（支援大部分現代瀏覽器）
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
